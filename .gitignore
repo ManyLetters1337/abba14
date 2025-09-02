@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Logs
+*.log
+debug.log
+
+# Django
+*.sqlite3
+db.sqlite3
+*.pot
+*.pyc
+*.pyo
+*.coverage
+*.egg-info/
+*.egg
+*.mo
+*.log
+media/
+staticfiles/
+
+# Docker
+*.env
+docker-compose.override.yml
+
+# IDEs
+.idea/
+.vscode/
+*.iml

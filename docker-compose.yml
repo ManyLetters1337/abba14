@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:15
+    container_name: abba14_postgres
+    environment:
+      POSTGRES_DB: abba14_db
+      POSTGRES_USER: abba14_user
+      POSTGRES_PASSWORD: Lolkek1337
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: abba14_web
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8001"
+    volumes:
+      - .:/app
+    ports:
+      - "8001:8001"
+    depends_on:
+      - db
+    environment:
+      - DATABASE_NAME=abba14_db
+      - DATABASE_USER=abba14_user
+      - DATABASE_PASSWORD=Lolkek1337
+      - DATABASE_HOST=db
+      - DATABASE_PORT=5432
+
+volumes:
+  postgres_data:
